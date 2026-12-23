@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\SiteOps.Core\SiteOps.Core.csproj" />
+    <ProjectReference Include="..\SiteOps.Infrastructure\SiteOps.Infrastructure.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
