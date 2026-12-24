@@ -4,8 +4,10 @@ namespace SiteOps.AcceptanceTests;
 
 public class CliHelpTests
 {
-    [Fact]
-    public async Task HelpShouldDisplayApplicationNameAndExitSuccessfully()
+    [Theory]
+    [InlineData("--help")]
+    [InlineData("-h")]
+    public async Task HelpShouldDisplayApplicationNameAndExitSuccessfully(string argument)
     {
         // Arrange
         string application = Path.Combine(AppContext.BaseDirectory, "SiteOps.Cli.dll");
@@ -18,7 +20,7 @@ public class CliHelpTests
         };
 
         startInfo.ArgumentList.Add(application);
-        startInfo.ArgumentList.Add("--help");
+        startInfo.ArgumentList.Add(argument);
 
         // Act
         using Process process = Process.Start(startInfo)!;
