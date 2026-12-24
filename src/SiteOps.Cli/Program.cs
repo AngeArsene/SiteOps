@@ -4,6 +4,6 @@
     Console.WriteLine("Usage: siteops [options]");
     Console.WriteLine("Options:");
     Console.WriteLine("  --help, -h     Show help information");
-    
+
     return;
 }

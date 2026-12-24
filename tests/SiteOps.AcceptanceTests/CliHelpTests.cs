@@ -14,7 +14,6 @@ public class CliHelpTests
         ProcessStartInfo startInfo = new("dotnet")
         {
             RedirectStandardOutput = true,
-            RedirectStandardError = true,
             UseShellExecute = false
         };
 
@@ -24,7 +23,6 @@ public class CliHelpTests
         // Act
         using Process process = Process.Start(startInfo)!;
         var output = process.StandardOutput.ReadToEndAsync();
-        var error = process.StandardError.ReadToEndAsync();
 
         try {
             await process.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(10));
@@ -33,8 +31,6 @@ public class CliHelpTests
             await process.WaitForExitAsync();
             throw;
         }
-
-        await error;
 
         // Assert
         Assert.Contains("SiteOps", await output);
